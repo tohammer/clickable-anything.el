@@ -121,6 +121,21 @@ Ticket IDs written either as `[ABC-1]` or `Issue: ABC-1`, using a list of groups
                link)))
 ```
 
+## Comparison with Embark
+
+[Embark](https://github.com/oantolin/embark) also runs actions on text matched by a regexp, but it looks for a target only when you invoke it. This package marks the matches in advance.
+
+| | clickable-anything-mode | Embark |
+|---|---|---|
+| Matches visible in the buffer | always, with a face and tooltip per match | only while acting on a target |
+| Mouse | click the match; each button can run a different action | entries in the context menu |
+| Keyboard | your keys, active only on the match | `embark-act` followed by an action key, or `embark-dwim` for the default action |
+| Setup per pattern | one entry in a buffer-local list | a target finder and an action keymap |
+| Targets | only the regexps you configure | many built in (files, URLs, symbols, ...), plus your own |
+| Minibuffer, acting on several candidates, export | no | yes |
+
+Use this package to see and click things like ticket IDs. Use Embark for a larger set of actions from the keyboard. They can be used together.
+
 ## Development
 
 ```sh
